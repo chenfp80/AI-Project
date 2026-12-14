@@ -1,5 +1,7 @@
 # 国德康养 · 养老机构 AI 智能体平台
 
+[打开云端工作台（Qwen 3.8 27B）](https://guode-eldercare-ai.chenfp80.workers.dev/) · [GitHub Pages 演示版](https://chenfp80.github.io/AI-Project/)
+
 克隆后先运行 `node build.js` 生成应用入口 `index.html`。
 
 平台可通过本机运行的 Qwen3-4B-Instruct-2507 生成回复。直接用浏览器打开 `index.html` 会进入独立演示模式，支持官网问答模板和本地待办。
@@ -76,3 +78,4 @@ npx wrangler@4.173.1 deploy
 
 - [Workers AI 模型说明](https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/)
 - [Workers AI 用量和定价](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+

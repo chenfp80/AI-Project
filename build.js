@@ -14,7 +14,9 @@ const html = read('template.html')
 if (process.argv.includes('--pages')) {
   const docs = join(__dirname,'docs');
   mkdirSync(docs,{recursive:true});
-  writeFileSync(join(docs,'index.html'),html.replace('<body','<body data-static-preview'),'utf8');
+  const cloudSite='https://guode-eldercare-ai.chenfp80.workers.dev/';
+  const pagesHtml=html.replace('<body',`<body data-static-preview data-cloud-site="${cloudSite}"`);
+  writeFileSync(join(docs,'index.html'),pagesHtml,'utf8');
   writeFileSync(join(docs,'.nojekyll'),'');
 } else if (process.argv.includes('--cloud')) {
   const assets=join(__dirname,'dist');

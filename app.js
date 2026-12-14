@@ -88,7 +88,7 @@ function status(value) {
 function overview() {
   const today = '<span class="date-chip">'+icon('calendar')+dateFormatter.format(new Date())+'</span>';
   return pageHead('运营总览','福州市国德老年康养中心 · 机构运营工作台',today)
-    +'<section class="hero" aria-label="养老服务工作台"><div class="hero-visual" aria-hidden="true"><span class="orb-ring ring-outer"></span><span class="orb-ring ring-inner"></span><span class="orb-center">'+icon('brand')+'</span><span class="orbit-icon orbit-first">'+icon('clipboard')+'</span><span class="orbit-icon orbit-second">'+icon('activity')+'</span><span class="orbit-icon orbit-third">'+icon('message')+'</span></div><div class="hero-copy"><span class="hero-kicker">'+icon('brand')+' 福州国德 · 医养结合</span><h2>养老机构<br>AI 智能体平台</h2><p>从入住咨询到照护交班，让服务团队在同一处协作。</p><div class="hero-actions">'+button('使用智能体','#agents/intake','spark','light')+button('查看机构知识','#knowledge','book','glass')+'</div></div></section>'
+    +'<section class="hero" aria-label="养老服务工作台"><div class="hero-visual" aria-hidden="true"><span class="orb-ring ring-outer"></span><span class="orb-ring ring-inner"></span><span class="orb-center">'+icon('brand')+'</span><span class="orbit-icon orbit-first">'+icon('clipboard')+'</span><span class="orbit-icon orbit-second">'+icon('activity')+'</span><span class="orbit-icon orbit-third">'+icon('message')+'</span></div><div class="hero-copy"><span class="hero-kicker">'+icon('brand')+' 福州国德 · 医养结合</span><h2>养老机构<br>AI 智能体平台</h2><p>从入住咨询到照护交班，让服务团队在同一处协作。</p><div class="hero-actions">'+button(document.body.dataset.cloudSite?'打开云端大模型':'使用智能体',document.body.dataset.cloudSite||'#agents/intake','spark','light')+button('查看机构知识','#knowledge','book','glass')+'</div></div></section>'
     +'<section class="metrics" aria-label="机构与运营指标">'
     +metric('设置床位','1,350','张','官网公开','bed','green','','institution')
     +metric('业务智能体',agents.length,'个','可使用','spark','blue','#agents')
@@ -379,6 +379,7 @@ if (!document.body.hasAttribute('data-static-preview') && (location.protocol==='
     if (label) label.textContent = chatModeText();
   }).catch(()=>{});
 }
+
 
 
 

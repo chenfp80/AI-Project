@@ -242,7 +242,7 @@ dialog::backdrop,.scrim{background:#2c1b1281}
 
 :root{--hero-image:none}</style>
 </head>
-<body data-static-preview>
+<body data-static-preview data-cloud-site="https://guode-eldercare-ai.chenfp80.workers.dev/">
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="主导航">
     <a class="brand" href="#overview"><span class="brand-icon" data-icon="brand"></span><span><strong>国德康养</strong><small>AI 智能体平台</small></span></a>
@@ -449,7 +449,7 @@ function status(value) {
 function overview() {
   const today = '<span class="date-chip">'+icon('calendar')+dateFormatter.format(new Date())+'</span>';
   return pageHead('运营总览','福州市国德老年康养中心 · 机构运营工作台',today)
-    +'<section class="hero" aria-label="养老服务工作台"><div class="hero-visual" aria-hidden="true"><span class="orb-ring ring-outer"></span><span class="orb-ring ring-inner"></span><span class="orb-center">'+icon('brand')+'</span><span class="orbit-icon orbit-first">'+icon('clipboard')+'</span><span class="orbit-icon orbit-second">'+icon('activity')+'</span><span class="orbit-icon orbit-third">'+icon('message')+'</span></div><div class="hero-copy"><span class="hero-kicker">'+icon('brand')+' 福州国德 · 医养结合</span><h2>养老机构<br>AI 智能体平台</h2><p>从入住咨询到照护交班，让服务团队在同一处协作。</p><div class="hero-actions">'+button('使用智能体','#agents/intake','spark','light')+button('查看机构知识','#knowledge','book','glass')+'</div></div></section>'
+    +'<section class="hero" aria-label="养老服务工作台"><div class="hero-visual" aria-hidden="true"><span class="orb-ring ring-outer"></span><span class="orb-ring ring-inner"></span><span class="orb-center">'+icon('brand')+'</span><span class="orbit-icon orbit-first">'+icon('clipboard')+'</span><span class="orbit-icon orbit-second">'+icon('activity')+'</span><span class="orbit-icon orbit-third">'+icon('message')+'</span></div><div class="hero-copy"><span class="hero-kicker">'+icon('brand')+' 福州国德 · 医养结合</span><h2>养老机构<br>AI 智能体平台</h2><p>从入住咨询到照护交班，让服务团队在同一处协作。</p><div class="hero-actions">'+button(document.body.dataset.cloudSite?'打开云端大模型':'使用智能体',document.body.dataset.cloudSite||'#agents/intake','spark','light')+button('查看机构知识','#knowledge','book','glass')+'</div></div></section>'
     +'<section class="metrics" aria-label="机构与运营指标">'
     +metric('设置床位','1,350','张','官网公开','bed','green','','institution')
     +metric('业务智能体',agents.length,'个','可使用','spark','blue','#agents')
@@ -590,10 +590,11 @@ function chatModeText(){
 function modeDialog(){
   const mode = modelStatus?.provider;
   const detail = mode==='local' ? '对话由本机运行的 '+escapeText(modelStatus.model)+' 生成，并引用平台内的机构公开知识。'
+    : mode==='cloudflare' ? '对话由云端 '+escapeText(modelStatus.model)+' 生成。请使用虚构或脱敏信息。'
     : mode==='openai' ? '对话由 '+escapeText(modelStatus.model)+' 生成，请求会发送给已配置的模型服务。'
     : '智能体使用本地知识匹配和工作模板。打开本地服务可使用大模型。';
   const launchLink = !mode && location.protocol==='file:' ? '<p>'+button('打开大模型平台','http://127.0.0.1:8895/','arrow')+'</p>' : '';
-  showModal(mode==='local'?'本地大模型':mode==='openai'?'模型模式':'演示模式','<p>'+detail+'</p>'+launchLink+'<p>任务保存在当前浏览器，对话在页面会话中保留。请使用虚构或脱敏信息。</p>');
+  showModal(mode==='local'?'本地大模型':mode==='cloudflare'?'云端大模型':mode==='openai'?'模型模式':'演示模式','<p>'+detail+'</p>'+launchLink+'<p>任务保存在当前浏览器，对话在页面会话中保留。请使用虚构或脱敏信息。</p>');
 }
 function notifyToast(message){
   const toast = document.querySelector('#toast');
@@ -739,6 +740,7 @@ if (!document.body.hasAttribute('data-static-preview') && (location.protocol==='
     if (label) label.textContent = chatModeText();
   }).catch(()=>{});
 }
+
 
 
 
