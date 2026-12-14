@@ -1,0 +1,23 @@
+'use strict';
+const {readFileSync,writeFileSync,existsSync,mkdirSync} = require('node:fs');
+const {join} = require('node:path');
+const read = name=>readFileSync(join(__dirname,name),'utf8').replace(/^\uFEFF/,'');
+const img = join(__dirname,'hero.webp');
+const fallback = ':root{--hero-image:none}';
+const hasHero = existsSync(img);
+const picture = hasHero?':root{--hero-image:url(data:image/webp;base64,'+readFileSync(img).toString('base64')+')}':fallback;
+const html = read('template.html')
+  .replace('<body>',hasHero?'<body class="has-hero">':'<body>')
+  .replace('/*__STYLES__*/',()=>read('style.css')+'\n'+picture)
+  .replace('/*__DATA__*/',()=>read('data.js'))
+  .replace('/*__APP__*/',()=>read('app.js'));
+if (process.argv.includes('--pages')) {
+  const docs = join(__dirname,'docs');
+  mkdirSync(docs,{recursive:true});
+  writeFileSync(join(docs,'index.html'),html.replace('<body','<body data-static-preview'),'utf8');
+  writeFileSync(join(docs,'.nojekyll'),'');
+} else {
+  writeFileSync(join(__dirname,'index.html'),html,'utf8');
+}
+
+

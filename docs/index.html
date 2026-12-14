@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2d261f">
+<title>国德康养 · AI 智能体平台</title>
+<style>:root{color-scheme:light;--brand-orange:#f08300;--focus:#b55406;--accent-wash:#fff0de;--ink:#29231e;--muted:#65584d;--subtle:#6b5d51;--accent:#a64b04;--accent-dark:#853a00;--stroke:#eadfd3;--bg:#f8f4ee;--white:#fff;--nav:#2d261f;--sidebar:229px;--header:67px;--radius:15px;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-width:320px}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{width:20px;height:20px;display:block;flex:none}
+i[data-icon]{display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+[hidden]{display:none!important}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;padding:29px 16px 19px;background:var(--nav);color:#efe2d3;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;margin:0 8px 34px;width:max-content}
+.brand-icon{background:var(--brand-orange);color:#382006;width:41px;height:41px;border-radius:12px;display:grid;place-items:center}
+.brand-icon svg{width:24px;height:24px}
+.brand strong,.brand small,.campus strong,.campus small{display:block}
+.brand strong{letter-spacing:.09em;font-size:19px;color:#fff;line-height:1.35}
+.brand small{font-size:11px;letter-spacing:.08em;color:#d2bcaa;margin-top:3px}
+.nav-group+.nav-group{margin-top:26px}
+.nav-label{font-size:10px;letter-spacing:.17em;color:#c6ae99;margin:0 11px 9px}
+.nav-item{position:relative;display:flex;align-items:center;gap:12px;height:45px;border-radius:8px;padding:0 12px;margin:3px 0;color:#e2d2c3;font-size:13px}
+.nav-item i svg{width:17px;height:17px}
+.nav-item:hover,.nav-item[aria-current="page"]{background:#513620;color:#fff4e6}
+.nav-item[aria-current="page"]{font-weight:700}
+.nav-item[aria-current="page"] i{color:#ffbc73}
+.nav-item[aria-current="page"]::after{content:"";width:3px;height:17px;background:var(--brand-orange);border-radius:3px;position:absolute;right:8px}
+.nav-count{margin-left:auto;font-size:10px;font-variant-numeric:tabular-nums;color:#f6d9b9;background:#65472e;border-radius:20px;padding:2px 7px}
+.nav-item[aria-current="page"] .nav-count{margin-right:7px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #514236;padding-top:14px}
+.campus{display:grid;width:100%;grid-template-columns:33px 1fr 14px;gap:9px;align-items:center;padding:5px;text-align:left;border-radius:8px}
+.campus:hover{background:#493627}
+.campus-icon{width:33px;height:33px;border-radius:8px;background:#593c23;color:#ffcf9a;display:grid;place-items:center}
+.campus-icon svg,.campus i svg{width:15px;height:15px}
+.campus strong{color:#fff4e6;font-size:11px;white-space:nowrap}
+.campus small{color:#d2bcaa;font-size:10px;margin-top:4px}
+.workspace{margin-left:var(--sidebar);min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:var(--header);padding:0 31px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--stroke);gap:15px}
+.crumb,.top-actions,.mode,.identity{display:flex;align-items:center}
+.crumb{gap:10px;font-size:13px}
+.crumb-root{color:var(--muted)}
+.crumb i svg{width:13px;height:13px;color:#8a7564}
+.crumb strong{font-weight:700}
+.top-actions{gap:17px}
+.mode{border:1px solid #ead5bf;border-radius:50px;padding:5px 11px;gap:7px;color:#8f4306;font-size:11px;background:#fff6eb;white-space:nowrap}
+.mode:hover{background:var(--accent-wash)}
+.mode-dot{width:6px;height:6px;border-radius:50%;background:#b75406}
+.icon-button{display:grid;place-items:center;border:1px solid var(--stroke);width:35px;height:35px;border-radius:9px;background:#fff;position:relative;color:#6e5c4d}
+.icon-button:hover{background:#fff3e6;color:var(--accent)}
+.icon-button svg{width:17px;height:17px}
+.bell span{background:var(--brand-orange);width:7px;height:7px;border:1.5px solid #fff;border-radius:50%;position:absolute;top:6px;right:6px}
+.header-rule{width:1px;height:25px;background:var(--stroke)}
+.identity{gap:8px;font-size:12px;font-weight:700;padding:0}
+.avatar-self{display:grid;place-items:center;background:#ffe9d1;color:#8a3d00;border-radius:50%;width:32px;height:32px;flex:none;font-size:12px}
+.mobile-menu{display:none}
+main{padding:25px 31px 12px;width:100%;max-width:1500px;margin:0 auto;flex:1}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.page-head h1{font-size:27px;letter-spacing:.012em;margin:0 0 5px;line-height:1.22}
+.page-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.date-chip{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap;padding:7px 10px;border:1px solid var(--stroke);background:#fff;border-radius:8px;margin-bottom:1px}
+.date-chip svg{width:14px;height:14px;color:var(--accent)}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#432616;border-top:3px solid var(--brand-orange);border-radius:17px;min-height:260px;color:white;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0 0 0 26%;z-index:-2;background:var(--hero-image,none) center 51%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#432616 0%,#432616 24%,rgba(67,38,22,.97) 37%,rgba(67,38,22,.72) 49%,rgba(67,38,22,.04) 72%,rgba(67,38,22,.06) 100%)}
+.hero-copy{padding:24px 33px;position:relative}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;color:#ffead6;font-size:11px;letter-spacing:.11em;background:#ffffff13;border:1px solid #ffd5ae55;border-radius:25px;padding:5px 10px}
+.hero-kicker svg{width:13px;height:13px}
+.hero h2{font-size:clamp(28px,2.85vw,45px);letter-spacing:.045em;margin:10px 0 6px;line-height:1.2}
+.hero p{font-size:13px;color:#f1d9c3;margin:0;line-height:1.72;max-width:380px}
+.hero-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:9px 13px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:700;font-size:12px;min-height:37px;text-align:center}
+.button:hover{background:var(--accent-dark)}
+.button svg,.text-link svg{width:15px;height:15px}
+.button.light{color:#492404;background:#ffcb8c;border-color:#ffcb8c}
+.button.light:hover{background:#ffdfb9}
+.button.glass{color:#fff5e9;background:#ffffff0b;border-color:#ffd7af73}
+.button.glass:hover{background:#ffffff28}
+.button.secondary{background:white;border-color:#ead8c6;color:#8f4306}
+.button.secondary:hover{background:#fff3e5}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.metric{overflow:hidden;border:1px solid var(--stroke);background:#fff;border-radius:13px;padding:13px 15px;text-align:left;min-height:109px;width:100%}
+.metric:hover{border-color:#deaa79}
+.metric-top{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);font-weight:700}
+.glyph{width:32px;height:32px;border-radius:8px;display:inline-grid;place-items:center;flex:none;color:#a64b04;background:#fff0df}
+.glyph svg{width:17px;height:17px}
+.glyph.blue{color:#346983;background:#e8f1f7}
+.glyph.amber{color:#956129;background:#faf0e1}
+.glyph.purple{color:#6c5c91;background:#f0ecf7}
+.metric-bottom{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:7px}
+.number{font-family:Inter,"Segoe UI",sans-serif;font-size:29px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.number small{font-family:inherit;font-size:11px;letter-spacing:0;font-weight:500;margin-left:4px;color:var(--muted)}
+.metric-tag{font-size:10px;color:#6b5d51;white-space:nowrap}
+.metric-tag.green{color:#8f4306}
+.metric-tag.amber{color:#915825}
+.section{margin-top:23px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+.section-head h2,.panel-head h2{margin:0;font-size:18px;letter-spacing:.025em}
+.section-head p,.panel-head p{color:var(--muted);font-size:11px;margin:5px 0 0;line-height:1.55}
+.text-link{display:inline-flex;gap:5px;align-items:center;padding:2px 0;color:var(--accent);font-size:12px;font-weight:700;white-space:nowrap}
+.text-link:hover{text-decoration:underline;text-underline-offset:3px}
+.agent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.agent-card{border:1px solid var(--stroke);border-radius:13px;background:#fff;text-align:left;padding:15px;position:relative;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.agent-card:hover{border-color:#dcaa7a;box-shadow:0 5px 15px #8c410516}
+.agent-card .glyph{width:37px;height:37px;border-radius:10px}
+.agent-card .glyph svg{width:19px;height:19px}
+.agent-arrow{position:absolute;top:18px;right:14px;color:#8d7867}
+.agent-arrow svg{width:15px;height:15px}
+.agent-card strong{display:block;font-size:14px;margin:10px 0 5px}
+.agent-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+.split{display:grid;grid-template-columns:1.14fr 1fr;gap:15px}
+.panel{border:1px solid var(--stroke);background:#fff;border-radius:var(--radius);min-width:0}
+.panel-head{padding:15px 16px 10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.panel-head h2{font-size:16px}
+.task-list{padding:0 16px 4px}
+.task-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 0;border-top:1px solid #f0e7de}
+.task-row:hover strong{color:var(--accent)}
+.task-row strong,.task-row small{display:block}
+.task-row strong{font-size:12px;font-weight:700}
+.task-row small{font-size:10px;color:var(--muted);margin-top:4px}
+.task-row .glyph{width:31px;height:31px}
+.task-row .glyph svg{width:15px;height:15px}
+.row-content{flex:1;min-width:0;overflow-wrap:anywhere}
+.status{font-size:10px;line-height:1.4;padding:4px 8px;border-radius:20px;background:#edf3ef;color:#3b6251;white-space:nowrap}
+.status.pending{background:#fcf1e3;color:#8d521d}
+.status.active{background:#eaf2f9;color:#336380}
+.status.done{background:#e6f5eb;color:#28674e}
+.chart-select{font-size:11px;border:1px solid var(--stroke);color:var(--muted);background:#fff;border-radius:7px;padding:4px 5px}
+.chart{position:relative;margin:7px 17px 12px 15px;padding:0 0 0 24px}
+.chart-grid{display:grid;grid-template-rows:repeat(4,1fr);position:absolute;left:0;right:0;top:0;height:100px}
+.chart-grid span{height:0;position:relative;border-top:1px dashed #eadfd3;margin-left:24px}
+.chart-grid small{position:absolute;right:calc(100% + 5px);top:-7px;font-size:9px;color:var(--subtle)}
+.bars{height:75px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end;position:relative;z-index:1;border-bottom:1px solid #f2e5d8;padding:0 4px}
+.bar{background:#efbd8c;border-radius:5px 5px 0 0;width:clamp(11px,55%,24px);margin:auto auto 0;min-height:4px;position:relative}
+.bar:last-child,.bar:hover,.bar:focus-visible{background:#a64b04}
+.bar:hover::before,.bar:focus-visible::before{content:attr(data-value);position:absolute;color:#fff;background:var(--nav);font-size:10px;padding:2px 4px;border-radius:4px;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%)}
+.chart-labels{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;padding:6px 4px 0;font-size:10px;color:var(--muted)}
+.footer{max-width:1500px;width:100%;margin:0 auto;padding:9px 31px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;color:var(--subtle)}
+.footer .text-link{font-size:10px}
+.footer svg{width:11px;height:11px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:15px 0}
+.control{border:1px solid #eadfd3;background:white;border-radius:8px;padding:9px 10px;color:var(--ink);min-height:38px;font-size:13px}
+.search-wrap{display:flex;align-items:center;gap:7px;width:min(100%,335px)}
+.search-wrap svg{width:16px;height:16px;color:var(--accent)}
+.search-wrap input{border:0;background:transparent;min-width:0;width:100%;color:inherit;padding:0;outline:none}
+.search-wrap:focus-within{outline:2px solid var(--focus)}
+.tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tab{padding:7px 11px;border-radius:8px;font-size:12px;color:var(--muted);border:1px solid var(--stroke);background:#fff}
+.tab:hover,.tab[aria-pressed=true]{background:#ffeacf;color:var(--accent-dark);border-color:#ecc69e}
+.table-panel{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:left}
+th,td{border-bottom:1px solid #f0e7de;padding:13px 16px}
+th{color:var(--muted);font-size:12px;background:#fcf8f4;font-weight:700}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:normal;min-width:170px}
+.subtext{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.empty{text-align:center;margin:0;color:var(--muted);padding:34px 15px;font-size:13px}
+.knowledge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc-card{padding:17px;display:flex;flex-direction:column;gap:10px}
+.doc-meta{color:var(--accent);font-size:11px;display:flex;align-items:center;gap:7px}
+.doc-meta svg{width:15px;height:15px}
+.doc-card h2{margin:0;font-size:16px}
+.doc-card p{font-size:13px;color:var(--muted);line-height:1.75;margin:0 0 5px;flex:1}
+.doc-card .text-link{align-self:flex-start}
+.agent-grid.full .agent-card{min-height:163px}
+.chat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,29%);gap:15px;margin-top:16px}
+.chat-panel{display:flex;flex-direction:column}
+.chat-title{border-bottom:1px solid var(--stroke);align-items:center}
+.chat-heading{display:flex;align-items:center;gap:10px}
+.chat-title .text-link{font-size:11px}
+.conversation{height:clamp(300px,50vh,540px);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:13px;scrollbar-color:#e6cfb6 transparent}
+.msg{width:fit-content;max-width:min(94%,670px);border-radius:11px;padding:11px 13px;background:#f7f1ea;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.msg.user{background:#ffebd4;align-self:flex-end}
+.msg p{margin:0;white-space:pre-wrap}
+.response-model{display:flex;align-items:center;gap:5px;margin:0 0 6px;color:var(--accent-dark);font-size:10px;font-weight:700}
+.response-model svg{width:13px;height:13px}
+.draft-label{margin:0 0 6px;color:var(--muted);font-size:11px}
+.msg.error{border:1px solid #ead3bc;background:#fcf4e9}
+.source-links,.message-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px}
+.source-links a,.message-actions button{font-size:11px;color:var(--accent);padding:0;text-align:left}
+.source-links a:hover,.message-actions button:hover{text-decoration:underline}
+.source-links span{font-size:10px;color:var(--muted)}
+.composer{border-top:1px solid var(--stroke);padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.composer textarea{resize:vertical;min-height:45px;max-height:170px}
+.composer .button{height:39px}
+.composer .button:disabled{opacity:.5;cursor:wait}
+.composer-note{font-size:10px;color:var(--muted);grid-column:1/-1;margin:0}
+.prompt-panel{align-self:start;padding:16px}
+.prompt-panel h2{font-size:15px;margin:0 0 10px}
+.prompt{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;text-align:left;border:1px solid var(--stroke);border-radius:8px;padding:9px;margin-bottom:7px;font-size:12px;color:var(--accent-dark)}
+.prompt:hover{background:#fff3e5}
+.prompt svg{width:14px;height:14px}
+.prompt-panel>.text-link{margin-top:14px}
+.workflow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.flow-card{padding:17px}
+.flow-card h2{font-size:16px;margin:10px 0}
+.flow-card ol{padding-left:20px;margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.8}
+dialog{padding:0;border:1px solid var(--stroke);width:min(490px,calc(100vw - 26px));max-height:calc(100vh - 30px);border-radius:16px;color:var(--ink);box-shadow:0 15px 70px #2d1b0c3a}
+dialog::backdrop,.scrim{background:#2c1b1281}
+.modal-head{padding:17px 18px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--stroke)}
+.modal-head h2{margin:0;font-size:17px}
+.modal-body{padding:16px 18px;font-size:13px;line-height:1.72}
+.modal-body p{margin:0 0 12px}
+.modal-body p:last-child{margin:0}
+.modal-body dl{margin:0 0 12px}
+.modal-body dl div{display:grid;grid-template-columns:68px 1fr;gap:8px;padding:5px 0}
+.modal-body dt{color:var(--muted)}
+.modal-body dd{margin:0}
+.modal-body .task-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.modal-form{display:grid;gap:11px}
+.modal-form label{display:grid;gap:4px;font-size:12px;font-weight:700}
+.modal-form textarea{resize:vertical;width:100%;min-height:84px}
+.modal-form input,.modal-form select{width:100%}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:50;padding:11px 16px;background:var(--nav);color:white;font-size:13px;border-radius:9px;box-shadow:0 10px 25px #3a261830;max-width:calc(100% - 25px)}
+.scrim{position:fixed;inset:0;z-index:19}
+@media(max-width:1200px){:root{--sidebar:202px}.topbar{padding-inline:23px}main,.footer{padding-inline:23px}.metric{padding-inline:11px}.metric-bottom{flex-wrap:wrap}.agent-card{padding:13px}}
+@media(max-width:980px){:root{--sidebar:183px}.sidebar{padding-inline:12px}.brand{margin-left:4px}.brand strong{font-size:17px}.hero::before{left:19%}.hero::after{background:linear-gradient(90deg,#432616 0%,#432616 22%,#432616ed 42%,#43261624 82%)}.metric-top{font-size:11px}.agent-grid,.metrics{gap:10px}.agent-card strong{font-size:12px}.knowledge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){:root{--header:57px}.sidebar{width:214px;visibility:hidden;transform:translateX(-100%);transition:transform .16s,visibility .16s}.sidebar.open{visibility:visible;transform:translateX(0)}.workspace{margin-left:0}.topbar{padding:0 15px}.mobile-menu{display:grid;width:32px;height:32px}.crumb-root,.crumb>i{display:none}.top-actions{gap:9px}.identity>span+span,.header-rule{display:none}main,.footer{padding-inline:15px}main{padding-top:19px}.page-head h1{font-size:24px}.page-head p{font-size:12px}.hero-copy{padding-inline:22px}.hero{min-height:240px}.metric-top{font-size:12px}.agent-card strong{font-size:13px}.split{gap:11px}}
+@media(max-width:540px){.page-head{align-items:flex-start}.date-chip{font-size:10px;padding:5px 6px}.date-chip svg{display:none}.hero h2{font-size:30px}.hero p{max-width:230px;font-size:12px}.hero::before{inset:0;background-position:59% 45%;opacity:.68}.hero::after{background:linear-gradient(90deg,#432616 5%,#432616dc 51%,#43261640)}.metrics,.agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{min-height:97px}.section{margin-top:18px}.split,.chat-grid,.workflow{grid-template-columns:1fr}.knowledge-grid{grid-template-columns:1fr}.prompt-panel{grid-row:1}.prompt-panel .prompt{width:auto;display:inline-flex;margin-right:6px}.prompt-panel .prompt svg{display:none}.prompt-panel>.text-link{display:none}.chat-title .panel-head p{display:none}.agent-grid.full .agent-card{min-height:130px}.controls .search-wrap{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.hero-visual{position:absolute;inset:0 0 0 49%;color:#ffc188;pointer-events:none;background:radial-gradient(ellipse at 58% 54%,#9c4a18 0%,#713b20 32%,transparent 70%);overflow:hidden;z-index:-1}
+.has-hero .hero-visual{display:none}
+.hero-visual::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#ffd7b143 1px,transparent 1.4px);background-size:19px 19px;mask-image:radial-gradient(ellipse at 59% 50%,#000 18%,transparent 72%)}
+.orb-ring,.orb-center,.orbit-icon{position:absolute;top:50%;left:58%;transform:translate(-50%,-50%)}
+.orb-ring{border:1px solid #ffc18b52;border-radius:50%;width:208px;height:208px}
+.ring-outer{width:295px;height:295px;border-color:#ffc18b2e}
+.orb-center{width:115px;height:115px;display:grid;place-items:center;border-radius:36px;border:1px solid #ffc18b8a;background:linear-gradient(140deg,#ffc49258,#dc672a49);box-shadow:0 10px 45px #1c0c078a,0 0 40px #fa91364a;color:#ffe7cd}
+.orb-center svg{width:61px;height:61px;stroke-width:1.13}
+.orbit-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffd0a378;border-radius:14px;background:#894316;box-shadow:0 5px 20px #35190c66;color:#ffe5c9}
+.orbit-icon svg{width:24px;height:24px;stroke-width:1.45}
+.orbit-first{margin:-66px 0 0 -91px}.orbit-second{margin:-63px 0 0 83px}.orbit-third{margin:82px 0 0 66px}
+@media(max-width:760px){.hero-visual{left:43%;opacity:.85}}
+@media(max-width:540px){.hero-visual{left:46%;opacity:.62;transform:translateX(11%)}.orb-center{width:76px;height:76px;border-radius:24px}.orb-center svg{width:40px;height:40px}.orb-ring{width:145px;height:145px}.ring-outer{width:204px;height:204px}.orbit-icon{display:none}}
+
+:root{--hero-image:none}</style>
+</head>
+<body data-static-preview>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="#overview"><span class="brand-icon" data-icon="brand"></span><span><strong>国德康养</strong><small>AI 智能体平台</small></span></a>
+    <nav id="nav"></nav>
+    <div class="sidebar-bottom">
+      <button class="campus" data-action="institution"><span class="campus-icon" data-icon="building"></span><span><strong>福州国德康养中心</strong><small>福州 · 仓山区</small></span><i data-icon="chevronRight"></i></button>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="crumb"><button class="icon-button mobile-menu" data-action="menu" title="展开导航" aria-label="展开导航" aria-expanded="false" data-icon="menu"></button><span class="crumb-root">机构工作台</span><i data-icon="chevronRight"></i><strong id="crumb">运营总览</strong></div>
+      <div class="top-actions"><button class="mode" type="button" data-action="mode"><span class="mode-dot"></span><span id="modeLabel">演示模式</span></button><button class="icon-button bell" data-action="notices" title="待办提醒" aria-label="待办提醒"><i data-icon="bell"></i><span id="noticeDot"></span></button><span class="header-rule"></span><button class="identity" data-action="mode" aria-label="工作台模式与身份"><span class="avatar-self">管</span><span>机构管理员</span></button></div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <footer class="footer"><span>国德康养 · 养老机构 AI 智能体平台</span><button class="text-link" data-action="institution">参考来源 <i data-icon="external"></i></button></footer>
+  </div>
+</div>
+<div class="scrim" id="scrim" data-action="menu" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div id="dialogBody"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>const publicSite = 'http://fz.smguode.com/';
+const brandSite = publicSite + 'index.php?c=category&id=17';
+const lifeSite = publicSite + 'index.php?c=category&id=4';
+const spaceSite = publicSite + 'index.php?c=category&id=18';
+const knowledge = [
+  {id:'center', title:'机构简介与联系方式', category:'机构信息', url:publicSite, source:'国德官网首页',
+    text:'福州市国德老年康养中心位于福州市仓山区建新镇金塘路2号。官网介绍其为福建省公建民营养老示范项目，设置1,350张床位，提供医养结合服务。官网咨询电话为400-096-6968。1,350张为公开设置规模，当前空床、费用与收住条件需向院方确认。',
+    tags:'机构 简介 地址 在哪 怎么走 联系 电话 床位 空床 床 费用 收费 价 钱 报价 福州 仓山 金塘'},
+  {id:'intake', title:'参观、评估与入住流程', category:'入住服务', url:brandSite, source:'国德官网 · 品牌简介',
+    text:'官网列出的流程包括网上留言或电话咨询、到院评估参观并预订床位、入院评估并签订合同与建立档案、适应机构生活后正式入住。请通过官网咨询电话确认参观时间、评估要求、资料清单和实时床位。',
+    tags:'入住 参观 预约 评估 预订 入院 合同 资料 携带 申请 探访 看院'},
+  {id:'daily', title:'生活照料与营养膳食', category:'照护服务', url:lifeSite, source:'国德官网 · 养老生活',
+    text:'养老生活栏目介绍了个人清洁、助浴、就医陪护、安全管理、用药提醒等日常服务，并介绍了由营养师参与的适老膳食、文化活动与健康档案服务。具体服务内容以院方评估与确认安排为准。',
+    tags:'照料 照护 助浴 饮食 吃饭 膳食 营养 护理 用药提醒 生活 健康档案'},
+  {id:'medical', title:'医养结合与康复服务', category:'照护服务', url:brandSite, source:'国德官网 · 品牌简介',
+    text:'官网介绍中心内设老年医院，设有医师、护理和多学科康复团队，并提供相关医疗护理、康复及养护服务。护理团队提供全天生活照料。康复服务由专业人员评估具体需求后安排。',
+    tags:'医疗 医养 医院 康复 护理 训练 专业 安宁 随访 治疗师'},
+  {id:'home', title:'居家服务', category:'照护服务', url:brandSite, source:'国德官网 · 品牌简介',
+    text:'品牌简介介绍面向居家长者延伸服务，内容包含生活照料与医疗护理。能否上门、覆盖区域及收费请直接联系院方确认。',
+    tags:'居家 上门 家里 服务范围 覆盖 到家'},
+  {id:'space', title:'适老环境和乐龄活动', category:'适老生活', url:spaceSite, source:'国德官网 · 适老环境',
+    text:'官网展示居室、活动大厅、老年大学、康复与门诊区域。适老设施包括防滑地面、走道扶手、卫生间安全扶手及淋浴座椅。公开展示的活动包括书画、歌唱与手工。',
+    tags:'环境 房间 居室 房型 设施 活动 老年大学 手工 书画 扶手 防滑 无障碍 乐龄'}
+];
+const agents = [
+  {id:'intake', title:'入住咨询助手', icon:'clipboard', color:'green', description:'解答服务、床位与参观流程问题', role:'根据机构公开信息答复入住、费用咨询路径与参观流程。',
+    prompts:['申请入住要走哪些流程？','机构地址和咨询电话是什么？','目前还有床位吗？','有哪些居家护理服务？'], docs:knowledge.map(doc=>doc.id), task:'入住咨询跟进', owner:'接待组'},
+  {id:'care', title:'照护交班助手', icon:'heartPulse', color:'blue', description:'整理照护记录，生成交班草稿', role:'只以输入的观察记录起草交班记录，标明已完成事项和需核实内容，不推断长者状况。',
+    prompts:['整理交班：上午已完成生活照料，午餐记录待补','生成一份晚班交接检查清单','官网有哪些生活照料项目？'], docs:['daily','medical','space'], task:'照护交班复核', owner:'护理组'},
+  {id:'rehab', title:'康复随访助手', icon:'activity', color:'purple', description:'汇总训练反馈，起草随访记录', role:'将已发生的康复服务和长者反馈整理成随访草稿，待专业人员复核。不给出训练方案、强度或医学判断。',
+    prompts:['整理随访：已完成预约评估，需确认下次时间','生成一份康复随访记录模板','中心有哪些康复相关服务？'], docs:['medical','daily'], task:'康复随访复核', owner:'康复组'},
+  {id:'family', title:'家属沟通助手', icon:'message', color:'amber', description:'起草参观回复、家属回访与活动通知', role:'把参观邀约、回访或活动安排写成可供工作人员复核的家属沟通稿。',
+    prompts:['起草活动通知：周三下午在活动大厅做手工','起草一条参观预约的回复','介绍院内乐龄活动和适老设施'], docs:['space','intake','center','daily'], task:'家属沟通确认', owner:'社工组'}
+];
+const sampleTasks = [
+  {id:'sample-1', title:'确认本周参观预约', type:'intake', owner:'接待组', due:'10:30', status:'待处理', note:'核对演示预约的参观日期与接待人员，确认后更新任务。'},
+  {id:'sample-2', title:'复核早班照护交班记录', type:'care', owner:'护理组', due:'11:00', status:'进行中', note:'核对本班已完成事项以及仍需接班人员跟进的记录。'},
+  {id:'sample-3', title:'整理康复随访反馈', type:'rehab', owner:'康复组', due:'14:30', status:'待处理', note:'整理已记录的评估安排及回访时间，交给康复组复核。'},
+  {id:'sample-4', title:'审核乐龄活动通知草稿', type:'family', owner:'社工组', due:'15:00', status:'待处理', note:'确认活动时间、场地与联系人。'},
+  {id:'sample-5', title:'归档昨日转介回访', type:'family', owner:'社工组', due:'已归档', status:'已完成', note:'本条记录用于演示已完成状态。'}
+];
+const workflows = [
+  {agent:'intake', title:'咨询到入住', steps:['核对公开服务信息并答复咨询','确认参观、床位与入院评估安排','由接待人员办理合同和建档']},
+  {agent:'care', title:'日常照护交班', steps:['记录本班已完成和待跟进事项','由助手整理交班草稿','护理人员复核并确认交接']},
+  {agent:'rehab', title:'康复服务随访', steps:['填写已发生的评估、训练及反馈','生成随访草稿与待确认问题','康复人员核实并安排下次沟通']},
+  {agent:'family', title:'家属通知与回访', steps:['录入已确认的活动或回访事项','生成待复核的沟通草稿','工作人员确认后通过机构渠道沟通']}
+];
+const validStatuses = ['待处理','进行中','已完成'];
+function relevantDocs(question, agent) {
+  const text = question.toLowerCase();
+  return knowledge.filter(doc=>agent.docs.includes(doc.id))
+    .map(doc=>({doc, score:doc.tags.split(' ').filter(tag=>tag.length>1 && text.includes(tag)).reduce((sum, tag)=>sum+tag.length,0)}))
+    .filter(entry=>entry.score>0).sort((a,b)=>b.score-a.score).slice(0,2).map(entry=>entry.doc);
+}
+function asksForDraft(question) {
+  return /整理|起草|生成|润色|草稿|模板|清单|检查单|写一|做一|拟一|帮忙写|代写|代回|帮.{0,4}回复|怎么回复/.test(question);
+}
+function isVisitDraft(question, previous='') {
+  const visitTopic = /参观|看院|到院看|来院看/;
+  return (asksForDraft(question) && visitTopic.test(question)) ||
+    (asksForDraft(previous) && visitTopic.test(previous) && /^(?:改成|改为|改一下|加上|补充|再|更|语气|简短|口语|礼貌)/.test(question));
+}
+function familyVisitDraft() {
+  return {
+    text:'您好，欢迎来福州市国德老年康养中心参观！您大概哪天、什么时间方便？可以拨打 400-096-6968 和接待人员确认参观时间。我们在福州市仓山区建新镇金塘路2号，期待与您见面。',
+    refs:['center','intake'],canTask:true,draft:true
+  };
+}
+function localReply(question, agent, lastQuestion) {
+  const combined = lastQuestion && /^(那|这个|还有|呢|继续|再详细)/.test(question) ? lastQuestion+' '+question : question;
+  if (/呼吸困难|胸痛|昏迷|失去意识|大出血|窒息/.test(question)) {
+    return {text:'如情况正在发生，请立刻通知现场工作人员并联系当地急救服务。待工作人员完成现场处置后，可另行整理经过与交接事项。',refs:[],canTask:false};
+  }
+  const docs = relevantDocs(combined, agent);
+  const wantsDraft = asksForDraft(question);
+  if (agent.id==='family' && isVisitDraft(question,lastQuestion)) return familyVisitDraft();
+  if (agent.id==='intake' || (!wantsDraft && docs.length)) {
+    if (agent.id==='intake' && /有哪些服务|服务有哪些|提供.{0,4}服务/.test(question) && docs.length===0) {
+      return {text:'官网介绍的服务包括生活照料与营养膳食、医养结合与康复、适老活动，以及面向居家长者的服务。您可以继续询问其中一项，或拨打 400-096-6968 请院方确认适用服务。',refs:['daily','medical','home','space'],canTask:true};
+    }
+    if (!docs.length) return {text:'公开资料暂未覆盖这个问题。可以询问机构地址、入住流程、床位规模或公开服务，也可拨打官网咨询电话 400-096-6968，请工作人员确认。',refs:['center'],canTask:true};
+    const requiresConfirmation = /实时|空床|有床|还有床|床位吗|多少钱|收费|价格|预约成功/.test(question);
+    return {text:(requiresConfirmation?'这项信息需由院方确认。您可拨打 400-096-6968 咨询实时床位、报价或预约安排。\n\n':'')+docs.map(doc=>doc.text).join('\n\n'),refs:docs.map(doc=>doc.id),canTask:true};
+  }
+  if (!wantsDraft) return {text:'请提供已确认的情况，或选择右侧示例生成草稿。可使用房间代号或虚构信息。',refs:[],canTask:false};
+  const brief = question.match(/[：:\n]([\s\S]+)/)?.[1].trim();
+  const received = brief || '待填写';
+  const drafts = {
+    care:'照护交班草稿\n\n班次、区域、交接人：待填写\n本班输入记录：'+received+'\n接班待跟进：从记录中逐项核对，补充责任人和时间\n复核：交班人员确认完成事项与遗漏记录',
+    rehab:'康复随访草稿\n\n日期、服务对象代号：待填写\n已记录事项与反馈：'+received+'\n后续确认：预约时间、回访方式和负责人\n复核：请康复人员核对记录及随访安排',
+    family:'您好，以下事项与您同步：\n'+received+'\n如需了解详情，欢迎和我们联系。'
+  };
+  return {text:drafts[agent.id],refs:[],canTask:true,draft:agent.id==='family'};
+}
+if (typeof module!=='undefined') module.exports={knowledge,agents,relevantDocs,asksForDraft,isVisitDraft,familyVisitDraft};
+</script>
+<script>'use strict';
+const paths = {
+  brand:'<path d="M20.8 8.5c0 5-8.8 10.2-8.8 10.2S3.2 13.5 3.2 8.5a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/><path d="M8.5 10.5h7m-3.5-3.5v7"/>',
+  dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  spark:'<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/><path d="M12 6c.8 3.3 2.7 5.2 6 6-3.3.8-5.2 2.7-6 6-.8-3.3-2.7-5.2-6-6 3.3-.8 5.2-2.7 6-6Z"/>',
+  book:'<path d="M12 7v14M3 4h3a6 6 0 0 1 6 3 6 6 0 0 1 6-3h3v14h-3a6 6 0 0 0-6 3 6 6 0 0 0-6-3H3Z"/>',
+  clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/>',
+  flow:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><path d="M9 6h2c4 0 2 6 4 6m-6 6h2c4 0 2-6 4-6"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h1m6 0h1m-8 4h1m6 0h1"/>',
+  chevronRight:'<path d="m9 18 6-6-6-6"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  external:'<path d="M13 5h6v6m0-6-9 9m8-1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  bed:'<path d="M3 18V7m18 11v-6a2 2 0 0 0-2-2H9v7M3 15h18M5 10h1"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  heartPulse:'<path d="M20.7 8.6c0 4.7-8.7 10-8.7 10s-8.7-5.3-8.7-10a4.7 4.7 0 0 1 8.7-2.3 4.7 4.7 0 0 1 8.7 2.3Z"/><path d="M4 11h4l1.5-2.5 2.5 5 2-3.5h6"/>',
+  activity:'<path d="M2 12h5l3-7 4 14 3-7h5"/>',
+  message:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11h6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  send:'<path d="m21 3-7.9 18-2.7-7.4L3 10.9 21 3Zm0 0L10.4 13.6"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+};
+const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||'')+'</svg>';
+const escapeText = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+const view = document.querySelector('#view');
+const dialog = document.querySelector('#dialog');
+const storageKey = 'guode-eldercare-tasks-v1';
+const agentById = id => agents.find(agent=>agent.id===id);
+const docById = id => knowledge.find(doc=>doc.id===id);
+const sections = {overview:['运营总览','dashboard'],agents:['智能体中心','spark'],tasks:['任务管理','clipboard'],workflows:['服务流程','flow'],knowledge:['机构知识库','book']};
+const zone = 'Asia/Shanghai';
+const dateFormatter = new Intl.DateTimeFormat('zh-CN',{timeZone:zone,month:'long',day:'numeric',weekday:'long'});
+const dayFormatter = new Intl.DateTimeFormat('zh-CN',{timeZone:zone,month:'numeric',day:'numeric'});
+const statusStyle = {'待处理':'pending','进行中':'active','已完成':'done'};
+let taskFilter = '全部';
+let taskQuery = '';
+let knowledgeFilter = '全部';
+let knowledgeQuery = '';
+let modelStatus = null;
+let toastTimer;
+let chartRange = '7';
+let state = {};
+let pendingRequests = new Set();
+const chats = new Map();
+function loadTasks() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(stored) && stored.every(task=>task && typeof task.title==='string' && validStatuses.includes(task.status) && agentById(task.type))) return stored;
+  } catch {}
+  return sampleTasks.map(task=>({...task}));
+}
+let tasks = loadTasks();
+function saveTasks() {
+  try { localStorage.setItem(storageKey,JSON.stringify(tasks)); return true; } catch { return false; }
+}
+const pendingCount = () => tasks.filter(task=>task.status!=='已完成').length;
+function renderNav() {
+  const navLink = name => '<a class="nav-item" href="#'+name+'" '+(state.page===name?'aria-current="page"':'')+'><i>'+icon(sections[name][1])+'</i><span>'+sections[name][0]+'</span>'+(name==='tasks'?'<span class="nav-count">'+pendingCount()+'</span>':'')+'</a>';
+  document.querySelector('#nav').innerHTML = '<div class="nav-group"><div class="nav-label">工作空间</div>'+['overview','agents'].map(navLink).join('')+'</div><div class="nav-group"><div class="nav-label">机构运营</div>'+['tasks','workflows','knowledge'].map(navLink).join('')+'</div>';
+  document.querySelector('#noticeDot').hidden = pendingCount()===0;
+}
+const glyph = (name,color='green') => '<span class="glyph '+color+'">'+icon(name)+'</span>';
+const button = (title, href, name, className='') => '<a class="button '+className+'" href="'+href+'">'+(name?icon(name):'')+title+'</a>';
+const actionButton = (title, action, name, className='') => '<button class="button '+className+'" data-action="'+action+'">'+(name?icon(name):'')+title+'</button>';
+const textLink = (text, href) => '<a class="text-link" href="'+href+'">'+text+icon('arrow')+'</a>';
+function pageHead(title, detail, extra='') {
+  return '<div class="page-head"><div><h1>'+title+'</h1><p>'+detail+'</p></div>'+extra+'</div>';
+}
+function agentCard(agent) {
+  return '<a class="agent-card" href="#agents/'+agent.id+'">'+glyph(agent.icon,agent.color)+'<i class="agent-arrow">'+icon('arrow')+'</i><strong>'+agent.title+'</strong><p>'+agent.description+'</p></a>';
+}
+function metric(label,value,unit,tag,name,color,href,action='') {
+  const content = '<div class="metric-top">'+glyph(name,color)+label+'</div><div class="metric-bottom"><strong class="number">'+value+(unit?'<small>'+unit+'</small>':'')+'</strong><span class="metric-tag '+color+'">'+tag+'</span></div>';
+  if (href) return '<a class="metric" href="'+href+'">'+content+'</a>';
+  return '<button class="metric" data-action="'+action+'">'+content+'</button>';
+}
+function taskRow(task) {
+  const agent = agentById(task.type);
+  return '<button class="task-row" data-task="'+escapeText(task.id)+'">'+glyph(agent.icon,agent.color)+'<span class="row-content"><strong>'+escapeText(task.title)+'</strong><small>'+escapeText(task.owner)+' · '+escapeText(task.due||'未设置截止时间')+'</small></span>'+status(task.status)+'</button>';
+}
+function status(value) {
+  return '<span class="status '+statusStyle[value]+'">'+value+'</span>';
+}
+function overview() {
+  const today = '<span class="date-chip">'+icon('calendar')+dateFormatter.format(new Date())+'</span>';
+  return pageHead('运营总览','福州市国德老年康养中心 · 机构运营工作台',today)
+    +'<section class="hero" aria-label="养老服务工作台"><div class="hero-visual" aria-hidden="true"><span class="orb-ring ring-outer"></span><span class="orb-ring ring-inner"></span><span class="orb-center">'+icon('brand')+'</span><span class="orbit-icon orbit-first">'+icon('clipboard')+'</span><span class="orbit-icon orbit-second">'+icon('activity')+'</span><span class="orbit-icon orbit-third">'+icon('message')+'</span></div><div class="hero-copy"><span class="hero-kicker">'+icon('brand')+' 福州国德 · 医养结合</span><h2>养老机构<br>AI 智能体平台</h2><p>从入住咨询到照护交班，让服务团队在同一处协作。</p><div class="hero-actions">'+button('使用智能体','#agents/intake','spark','light')+button('查看机构知识','#knowledge','book','glass')+'</div></div></section>'
+    +'<section class="metrics" aria-label="机构与运营指标">'
+    +metric('设置床位','1,350','张','官网公开','bed','green','','institution')
+    +metric('业务智能体',agents.length,'个','可使用','spark','blue','#agents')
+    +metric('待办任务',pendingCount(),'项','演示台账','clock','amber','#tasks')
+    +metric('机构知识条目',knowledge.length,'条','官网整理','book','purple','#knowledge')+'</section>'
+    +'<section class="section"><div class="section-head"><div><h2>AI 智能体</h2><p>选择助手，开始办理对应业务</p></div>'+textLink('全部智能体','#agents')+'</div><div class="agent-grid">'+agents.map(agentCard).join('')+'</div></section>'
+    +'<section class="section split" aria-label="运营动态"><div class="panel"><div class="panel-head"><div><h2>近期任务</h2><p>演示台账 · 待跟进事项</p></div>'+textLink('查看全部','#tasks')+'</div><div class="task-list">'+(tasks.filter(task=>task.status!=='已完成').slice(0,3).map(taskRow).join('')||'<p class="empty">暂无待办任务</p>')+'</div></div>'
+    +'<div class="panel"><div class="panel-head"><div><h2>智能体使用趋势</h2><p>演示数据 · 会话次数</p></div><select id="chartRange" class="chart-select" aria-label="趋势时间范围"><option value="7" '+(chartRange==='7'?'selected':'')+'>近 7 天</option><option value="14" '+(chartRange==='14'?'selected':'')+'>近 14 天</option></select></div><div id="chart">'+chartMarkup()+'</div></div></section>';
+}
+function chartMarkup() {
+  const fortnight = chartRange==='14';
+  const counts = fortnight ? [9,14,18,11,23,19,28] : [7,10,8,15,12,17,20];
+  const max = fortnight?30:24;
+  const dates = counts.map((_,index)=>dayFormatter.format(new Date(Date.now()-((counts.length-1-index)*(fortnight?2:1)+(fortnight?1:0))*86400000)));
+  return '<div class="chart" aria-label="智能体会话次数趋势"><div class="chart-grid" aria-hidden="true">'+[max,max*2/3,max/3,0].map(value=>'<span><small>'+value+'</small></span>').join('')+'</div><div class="bars">'+counts.map((value,index)=>'<div class="bar" tabindex="0" role="img" aria-label="'+dates[index]+(fortnight?'起两天':'')+'，'+value+'次" data-value="'+value+'" style="height:'+(value/max*100)+'%"></div>').join('')+'</div><div class="chart-labels" aria-hidden="true">'+dates.map(date=>'<span>'+date+'</span>').join('')+'</div></div>';
+}
+function agentsPage() {
+  return pageHead('智能体中心','根据入住接待、日常照护、康复随访和家属沟通选择助手。')
+    +'<div class="agent-grid full">'+agents.map(agentCard).join('')+'</div>';
+}
+function workflowPage() {
+  return pageHead('服务流程','按场景查看处理步骤，使用助手准备材料，再由工作人员复核。')
+    +'<div class="workflow">'+workflows.map(item=>{
+      const agent = agentById(item.agent);
+      return '<article class="panel flow-card">'+glyph(agent.icon,agent.color)+'<h2>'+item.title+'</h2><ol>'+item.steps.map(step=>'<li>'+step+'</li>').join('')+'</ol>'+textLink('打开'+agent.title,'#agents/'+agent.id)+'</article>';
+    }).join('')+'</div>';
+}
+function searchControl(id,query,placeholder){
+  return '<label class="control search-wrap">'+icon('search')+'<input id="'+id+'" type="search" aria-label="'+placeholder+'" placeholder="'+placeholder+'" value="'+escapeText(query)+'"></label>';
+}
+function tasksPage(){
+  return pageHead('任务管理','跟进入住、照护、康复及家属沟通事项。记录保存在当前浏览器。',actionButton('新建任务','newTask','plus'))
+    +'<div class="controls">'+searchControl('taskSearch',taskQuery,'搜索任务名称或负责小组')+'<div class="tabs" id="taskTabs" aria-label="任务状态">'+taskTabs()+'</div></div><div id="taskResults">'+taskResults()+'</div>';
+}
+function taskTabs(){
+  return ['全部',...validStatuses].map(value=>'<button class="tab" data-task-filter="'+value+'" aria-pressed="'+(taskFilter===value)+'">'+value+'</button>').join('');
+}
+function taskResults(){
+  const query = taskQuery.trim().toLowerCase();
+  const found = tasks.filter(task=>(taskFilter==='全部'||task.status===taskFilter) && [task.title,task.owner,agentById(task.type).title].join(' ').toLowerCase().includes(query));
+  if (!found.length) return '<div class="panel"><p class="empty">没有符合条件的任务</p></div>';
+  return '<div class="panel table-panel"><table><thead><tr><th scope="col">任务</th><th scope="col">负责小组</th><th scope="col">截止时间</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody>'+found.map(task=>'<tr><td><strong>'+escapeText(task.title)+'</strong><span class="subtext">'+agentById(task.type).title+'</span></td><td>'+escapeText(task.owner)+'</td><td>'+escapeText(task.due||'—')+'</td><td>'+status(task.status)+'</td><td><button class="text-link" data-task="'+escapeText(task.id)+'">查看详情 '+icon('chevronRight')+'</button></td></tr>').join('')+'</tbody></table></div>';
+}
+function taskForm(prefill={}){
+  showModal('新建任务','<form class="modal-form" id="taskCreate"><label>任务名称<input class="control" maxlength="60" required name="title" value="'+escapeText(prefill.title)+'" placeholder="填写待跟进事项"></label><label>业务类型<select class="control" name="type">'+agents.map(agent=>'<option value="'+agent.id+'" '+(prefill.agent===agent.id?'selected':'')+'>'+agent.title+'</option>').join('')+'</select></label><label>截止时间<input name="due" type="time" class="control"></label><label>任务备注<textarea class="control" name="note" maxlength="4000" placeholder="可填写脱敏的情况或待核实事项">'+escapeText(prefill.note?.slice(0,4000))+'</textarea></label><div class="modal-actions">'+actionButton('取消','close',null,'secondary')+'<button type="submit" class="button">创建任务</button></div></form>');
+}
+function taskDetail(id){
+  const task = tasks.find(item=>item.id===id);
+  if (!task) return;
+  showModal('任务详情','<p><strong>'+escapeText(task.title)+'</strong></p><dl><div><dt>负责小组</dt><dd>'+escapeText(task.owner)+'</dd></div><div><dt>截止时间</dt><dd>'+escapeText(task.due||'未设置')+'</dd></div></dl><p class="task-note">'+escapeText(task.note||'暂无备注')+'</p><form class="modal-form" id="taskUpdate"><input type="hidden" name="taskId" value="'+escapeText(id)+'"><label>任务状态<select class="control" name="status">'+validStatuses.map(value=>'<option '+(value===task.status?'selected':'')+'>'+value+'</option>').join('')+'</select></label><div class="modal-actions"><button type="button" class="button secondary" data-action="close">取消</button><button type="submit" class="button">保存状态</button></div></form>');
+}
+function knowledgePage(){
+  return pageHead('机构知识库','基于福州市国德老年康养中心官网公开栏目整理。')
+    +'<div class="controls">'+searchControl('knowledgeSearch',knowledgeQuery,'搜索服务、地址或入住流程')+'<div class="tabs" id="knowledgeTabs" aria-label="知识分类">'+knowledgeTabs()+'</div></div><div id="knowledgeResults">'+knowledgeResults()+'</div>';
+}
+function knowledgeTabs(){
+  return ['全部',...new Set(knowledge.map(doc=>doc.category))].map(value=>'<button class="tab" data-knowledge-filter="'+value+'" aria-pressed="'+(knowledgeFilter===value)+'">'+value+'</button>').join('');
+}
+function knowledgeResults(){
+  const query = knowledgeQuery.trim().toLowerCase();
+  const found = knowledge.filter(doc=>(knowledgeFilter==='全部'||doc.category===knowledgeFilter)&&[doc.title,doc.text,doc.tags].join(' ').toLowerCase().includes(query));
+  if (!found.length) return '<div class="panel"><p class="empty">没有符合条件的知识条目</p></div>';
+  return '<div class="knowledge-grid">'+found.map(doc=>'<article class="panel doc-card"><span class="doc-meta">'+icon('book')+doc.category+'</span><h2>'+doc.title+'</h2><p>'+doc.text+'</p>'+publicLink(doc)+'</article>').join('')+'</div>';
+}
+function publicLink(doc, label=doc.source){
+  return '<a class="text-link" href="'+doc.url+'" target="_blank" rel="noopener noreferrer">'+label+icon('external')+'</a>';
+}
+function messagesFor(agentId){
+  if (!chats.has(agentId)) chats.set(agentId,[]);
+  return chats.get(agentId);
+}
+function messageMarkup(message,index){
+  const refs = (message.refs||[]).map(docById).filter(Boolean);
+  const actions = message.canTask ? '<div class="message-actions"><button data-copy="'+index+'">复制内容</button><button data-from-message="'+index+'">转为待办</button></div>' : '';
+  const modelBadge = message.model ? '<div class="response-model">'+icon('spark')+escapeText(message.model)+' 生成</div>' : '';
+  const draftLabel = message.draft ? '<div class="draft-label">待人工复核</div>' : '';
+  const notice = message.notice ? '<div class="draft-label">'+escapeText(message.notice)+'</div>' : '';
+  return '<div class="msg '+message.role+'">'+modelBadge+draftLabel+notice+'<p>'+escapeText(message.text)+'</p>'+(refs.length?'<div class="source-links"><span>参考来源</span>'+refs.map(doc=>publicLink(doc,doc.title)).join('')+'</div>':'')+actions+'</div>';
+}
+function conversationMarkup(agent){
+  const waiting = modelStatus ? '大模型正在生成回复…' : '正在处理…';
+  return '<div class="msg"><p>'+agent.role+'</p></div>'+messagesFor(agent.id).map(messageMarkup).join('')+(pendingRequests.has(agent.id)?'<div class="msg"><p>'+waiting+'</p></div>':'');
+}
+function chatPage(agent){
+  return pageHead(agent.title,agent.description,button('返回智能体','#agents',null,'secondary'))
+    +'<div class="chat-grid"><section class="panel chat-panel" aria-label="智能体对话"><div class="panel-head chat-title"><div class="chat-heading">'+glyph(agent.icon,agent.color)+'<div><h2>'+agent.title+'</h2><p id="chatMode">'+escapeText(chatModeText())+'</p></div></div><button class="text-link" data-action="clearChat">新对话</button></div>'
+    +'<div class="conversation" id="conversation" role="log" aria-label="对话记录">'+conversationMarkup(agent)+'</div><form class="composer" id="composer"><textarea class="control" rows="1" name="question" id="question" aria-label="输入消息" placeholder="输入问题或粘贴脱敏工作记录…" maxlength="2000" required></textarea><button type="submit" class="button" '+(pendingRequests.has(agent.id)?'disabled':'')+'>'+icon('send')+'发送</button><p class="composer-note">使用虚构或脱敏信息。草稿应由工作人员复核。</p></form></section>'
+    +'<aside class="panel prompt-panel"><h2>快捷提问</h2>'+agent.prompts.map((prompt,index)=>'<button class="prompt" data-prompt="'+index+'">'+escapeText(prompt)+icon('arrow')+'</button>').join('')+textLink('查阅机构知识库','#knowledge')+'</aside></div>';
+}
+function updateChat(){
+  const agent = agentById(state.id);
+  const region = document.querySelector('#conversation');
+  if (!agent || !region) return;
+  region.innerHTML = conversationMarkup(agent);
+  region.scrollTop = region.scrollHeight;
+  document.querySelector('#composer button').disabled = pendingRequests.has(agent.id);
+}
+async function sendQuestion(question){
+  const agent = agentById(state.id);
+  if (!agent || !question.trim() || pendingRequests.has(agent.id)) return;
+  question = question.trim().slice(0,2000);
+  const entries = messagesFor(agent.id);
+  const previous = entries.filter(message=>message.role==='user').at(-1)?.text;
+  const history = entries.filter(message=>message.role==='user'||message.role==='assistant').slice(-6);
+  entries.push({role:'user',text:question});
+  pendingRequests.add(agent.id);
+  updateChat();
+  let reply;
+  try {
+    const local = localReply(question,agent,previous);
+    if (modelStatus && !(local.canTask===false && /如情况正在发生/.test(local.text))) {
+      const res = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:agent.id,question,history:history.map(({role,text})=>({role,text}))}),signal:AbortSignal.timeout(118000)});
+      if (!res.ok) throw new Error('model_unavailable');
+      reply = await res.json();
+      if (typeof reply.text !== 'string' || !reply.text.trim()) throw new Error('empty_reply');
+    } else {
+      reply = local;
+    }
+    entries.push({role:'assistant',...reply});
+  } catch {
+    const fallback = localReply(question,agent,previous);
+    entries.push({role:'assistant',...fallback,notice:'模型暂时不可用，已使用本地模板。'});
+  } finally {
+    pendingRequests.delete(agent.id);
+    if (state.page==='agents' && state.id===agent.id) updateChat();
+  }
+}
+function showModal(title,content){
+  document.querySelector('#dialogBody').innerHTML = '<div class="modal-head"><h2 id="dialogTitle">'+title+'</h2><button class="icon-button" type="button" data-action="close" aria-label="关闭">'+icon('close')+'</button></div><div class="modal-body">'+content+'</div>';
+  if (!dialog.open) dialog.showModal();
+}
+function institution(){
+  showModal('福州市国德老年康养中心','<dl><div><dt>官网地址</dt><dd>福州市仓山区建新镇金塘路2号</dd></div><div><dt>咨询电话</dt><dd><a class="text-link" href="tel:4000966968">400-096-6968</a></dd></div><div><dt>设置床位</dt><dd>1,350 张（官网公开规模）</dd></div><div><dt>公开资料</dt><dd>'+publicLink(docById('center'))+'<br>'+publicLink(docById('intake'))+'<br>'+publicLink(docById('daily'))+'<br>'+publicLink(docById('space'))+'</dd></div></dl><p>工作台为独立演示原型。任务、趋势和配图均为演示内容。</p>');
+}
+function chatModeText(){
+  return modelStatus ? modelStatus.model+' · 人工复核' : '本地演示 · 官网问答与草稿模板';
+}
+function modeDialog(){
+  const mode = modelStatus?.provider;
+  const detail = mode==='local' ? '对话由本机运行的 '+escapeText(modelStatus.model)+' 生成，并引用平台内的机构公开知识。'
+    : mode==='openai' ? '对话由 '+escapeText(modelStatus.model)+' 生成，请求会发送给已配置的模型服务。'
+    : '智能体使用本地知识匹配和工作模板。打开本地服务可使用大模型。';
+  const launchLink = !mode && location.protocol==='file:' ? '<p>'+button('打开大模型平台','http://127.0.0.1:8895/','arrow')+'</p>' : '';
+  showModal(mode==='local'?'本地大模型':mode==='openai'?'模型模式':'演示模式','<p>'+detail+'</p>'+launchLink+'<p>任务保存在当前浏览器，对话在页面会话中保留。请使用虚构或脱敏信息。</p>');
+}
+function notifyToast(message){
+  const toast = document.querySelector('#toast');
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{toast.hidden=true;},2700);
+}
+function toggleMenu(force){
+  const sidebar = document.querySelector('#sidebar');
+  const shown = sidebar.classList.toggle('open',force);
+  document.querySelector('#scrim').hidden = !shown;
+  document.querySelector('.mobile-menu').setAttribute('aria-expanded',String(shown));
+}
+function route(focus=false){
+  const [page,id] = location.hash.slice(1).split('/');
+  state = {page:Object.hasOwn(sections,page)?page:'overview',id:page==='agents'&&agentById(id)?id:null};
+  renderNav();
+  document.querySelector('#crumb').textContent = state.id ? agentById(state.id).title : sections[state.page][0];
+  view.innerHTML = ({overview,agents:()=>state.id?chatPage(agentById(state.id)):agentsPage(),tasks:tasksPage,workflows:workflowPage,knowledge:knowledgePage})[state.page]();
+  if (state.id) updateChat();
+  if (focus) {window.scrollTo(0,0);view.focus({preventScroll:true});}
+}
+function refreshTasks(){
+  renderNav();
+  if (state.page==='tasks') document.querySelector('#taskResults').innerHTML = taskResults();
+  if (state.page==='overview') route();
+}
+async function copyReply(text){
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const buffer = document.createElement('textarea');
+    buffer.value = text;
+    buffer.style.position = 'fixed';
+    buffer.style.opacity = 0;
+    document.body.append(buffer);
+    buffer.select();
+    let copied;
+    try {copied = document.execCommand('copy');} catch {}
+    buffer.remove();
+    if (!copied) {notifyToast('复制不可用，请选中草稿手动复制');return;}
+  }
+  notifyToast('已复制内容');
+}
+document.querySelectorAll('[data-icon]').forEach(element=>{element.innerHTML=icon(element.dataset.icon);});
+document.addEventListener('click', event=>{
+  const anchor = event.target.closest('.nav-item, .brand');
+  if (anchor) {toggleMenu(false);return;}
+  const target = event.target.closest('[data-action],[data-task],[data-task-filter],[data-knowledge-filter],[data-prompt],[data-copy],[data-from-message]');
+  if (!target) return;
+  const d = target.dataset;
+  if (d.action) {
+    const actions = {
+      menu:()=>toggleMenu(!document.querySelector('#sidebar').classList.contains('open')),
+      close:()=>dialog.close(),
+      institution,
+      mode:modeDialog,
+      notices:()=>showModal('待办提醒','<div class="task-list">'+(tasks.filter(task=>task.status!=='已完成').map(taskRow).join('')||'<p class="empty">暂无待办任务</p>')+'</div>'),
+      newTask:()=>taskForm(),
+      clearChat:()=>{if(pendingRequests.has(state.id)){notifyToast('请等待当前回复完成');return;}chats.set(state.id,[]);updateChat();document.querySelector('#question').value='';document.querySelector('#question').focus();notifyToast('已开始新对话');}
+    };
+    event.preventDefault();
+    actions[d.action]?.();
+  } else if (d.task) {
+    taskDetail(d.task);
+  } else if (d.taskFilter) {
+    taskFilter = d.taskFilter;
+    document.querySelectorAll('[data-task-filter]').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.taskFilter===taskFilter)));
+    document.querySelector('#taskResults').innerHTML = taskResults();
+  } else if (d.knowledgeFilter) {
+    knowledgeFilter = d.knowledgeFilter;
+    document.querySelectorAll('[data-knowledge-filter]').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.knowledgeFilter===knowledgeFilter)));
+    document.querySelector('#knowledgeResults').innerHTML = knowledgeResults();
+  } else if (d.prompt!==undefined) {
+    sendQuestion(agentById(state.id).prompts[Number(d.prompt)]);
+  } else if (d.copy!==undefined) {
+    copyReply(messagesFor(state.id)[Number(d.copy)].text);
+  } else if (d.fromMessage!==undefined) {
+    taskForm({agent:state.id,title:agentById(state.id).task,note:messagesFor(state.id)[Number(d.fromMessage)].text});
+  }
+});
+document.addEventListener('input',event=>{
+  if (event.target.id==='taskSearch') {
+    taskQuery = event.target.value;
+    document.querySelector('#taskResults').innerHTML = taskResults();
+  }
+  if (event.target.id==='knowledgeSearch') {
+    knowledgeQuery = event.target.value;
+    document.querySelector('#knowledgeResults').innerHTML = knowledgeResults();
+  }
+});
+document.addEventListener('change',event=>{
+  if (event.target.id==='chartRange') {
+    chartRange = event.target.value;
+    document.querySelector('#chart').innerHTML = chartMarkup();
+  }
+});
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape') toggleMenu(false);
+  if (event.target.id==='question' && event.key==='Enter' && (event.ctrlKey||event.metaKey)) {
+    event.preventDefault();
+    document.querySelector('#composer').requestSubmit();
+  }
+});
+document.addEventListener('submit',event=>{
+  event.preventDefault();
+  const form = event.target;
+  const data = new FormData(form);
+  if (form.id==='composer') {
+    const question = data.get('question').trim();
+    if (!question || pendingRequests.has(state.id)) return;
+    form.reset();
+    sendQuestion(question);
+    form.querySelector('textarea').focus();
+  } else if (form.id==='taskCreate') {
+    const agent = agentById(data.get('type'));
+    const title = data.get('title').trim();
+    if (!agent || !title) {notifyToast('请填写任务名称');return;}
+    const taskId = crypto.randomUUID?.() || String(Date.now())+'-'+Math.random().toString(36).slice(2);
+    tasks.unshift({id:taskId,title,type:agent.id,owner:agent.owner,due:data.get('due'),status:'待处理',note:data.get('note').trim()});
+    const saved = saveTasks();
+    dialog.close();
+    refreshTasks();
+    notifyToast(saved?'任务已创建':'任务已创建，浏览器存储不可用');
+  } else if (form.id==='taskUpdate') {
+    const task = tasks.find(item=>item.id===data.get('taskId'));
+    if (!task || !validStatuses.includes(data.get('status'))) return;
+    task.status = data.get('status');
+    const saved = saveTasks();
+    dialog.close();
+    refreshTasks();
+    notifyToast(saved?'任务状态已保存':'任务已更新，浏览器存储不可用');
+  }
+});
+window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();toggleMenu(false);route(true);});
+route();
+if (!document.body.hasAttribute('data-static-preview') && (location.protocol==='http:'||location.protocol==='https:')){
+  fetch('/api/config',{signal:AbortSignal.timeout(3000)}).then(result=>result.ok?result.json():{}).then(config=>{
+    if (config.enabled===true && typeof config.model==='string') modelStatus = config;
+    if (modelStatus) document.querySelector('#modeLabel').textContent = modelStatus.provider==='local'?'本地大模型':'模型模式';
+    const label = document.querySelector('#chatMode');
+    if (label) label.textContent = chatModeText();
+  }).catch(()=>{});
+}
+
+
+
+
+</script>
+</body>
+</html>
