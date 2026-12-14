@@ -60,3 +60,19 @@ node server.js
 GitHub Pages 发布 main 分支中的 docs 目录。公网演示包含运营总览、机构知识库、四个助手的演示问答、草稿和本地待办。浏览器使用内置知识与模板生成演示结果。真实模型版使用此仓库的 Node.js 服务及 llama.cpp，可在本机启动。
 
 更新代码后执行 `node build.js --pages`，将生成的 `docs/index.html` 随源文件一起提交。
+
+## 云端版（Cloudflare Workers AI）
+
+仓库的 `worker.mjs` 与 `wrangler.jsonc` 提供云端部署。Cloudflare Workers 同源托管网页和 `/api/chat`，通过 Workers AI 绑定调用真实的 Qwen 3.8 27B。应用无需连接本地电脑。任务记录继续保存在使用者的浏览器中。
+
+```sh
+npx wrangler@4.173.1 login
+npx wrangler@4.173.1 deploy
+```
+
+部署时会运行 `node build.js --cloud`。访问部署输出的 HTTPS 地址，工作台顶栏应显示「云端大模型」。通过仓库连接的 Workers Builds 也可使用 `npx wrangler@4.173.1 deploy` 发布。请使用 Cloudflare 授权界面，密钥和令牌不写入源码。
+
+云端接口按来源 IP 限频，达到额度或推理失败时，页面会提示并使用演示回复。GitHub Pages 的演示入口继续使用内置知识和模板。
+
+- [Workers AI 模型说明](https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/)
+- [Workers AI 用量和定价](https://developers.cloudflare.com/workers-ai/platform/pricing/)

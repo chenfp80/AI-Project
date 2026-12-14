@@ -229,10 +229,11 @@ function chatModeText(){
 function modeDialog(){
   const mode = modelStatus?.provider;
   const detail = mode==='local' ? '对话由本机运行的 '+escapeText(modelStatus.model)+' 生成，并引用平台内的机构公开知识。'
+    : mode==='cloudflare' ? '对话由云端 '+escapeText(modelStatus.model)+' 生成。请使用虚构或脱敏信息。'
     : mode==='openai' ? '对话由 '+escapeText(modelStatus.model)+' 生成，请求会发送给已配置的模型服务。'
     : '智能体使用本地知识匹配和工作模板。打开本地服务可使用大模型。';
   const launchLink = !mode && location.protocol==='file:' ? '<p>'+button('打开大模型平台','http://127.0.0.1:8895/','arrow')+'</p>' : '';
-  showModal(mode==='local'?'本地大模型':mode==='openai'?'模型模式':'演示模式','<p>'+detail+'</p>'+launchLink+'<p>任务保存在当前浏览器，对话在页面会话中保留。请使用虚构或脱敏信息。</p>');
+  showModal(mode==='local'?'本地大模型':mode==='cloudflare'?'云端大模型':mode==='openai'?'模型模式':'演示模式','<p>'+detail+'</p>'+launchLink+'<p>任务保存在当前浏览器，对话在页面会话中保留。请使用虚构或脱敏信息。</p>');
 }
 function notifyToast(message){
   const toast = document.querySelector('#toast');

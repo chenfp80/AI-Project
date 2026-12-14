@@ -5,3 +5,7 @@ node_modules/
 *.gguf
 *.log
 /index.html
+
+/dist/
+/.wrangler/
+.dev.vars*

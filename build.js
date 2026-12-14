@@ -16,6 +16,10 @@ if (process.argv.includes('--pages')) {
   mkdirSync(docs,{recursive:true});
   writeFileSync(join(docs,'index.html'),html.replace('<body','<body data-static-preview'),'utf8');
   writeFileSync(join(docs,'.nojekyll'),'');
+} else if (process.argv.includes('--cloud')) {
+  const assets=join(__dirname,'dist');
+  mkdirSync(assets,{recursive:true});
+  writeFileSync(join(assets,'index.html'),html,'utf8');
 } else {
   writeFileSync(join(__dirname,'index.html'),html,'utf8');
 }
