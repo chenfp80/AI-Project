@@ -1,0 +1,55 @@
+name: Cloud smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cloud-smoke.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  public-cloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify public HTTPS and real Qwen replies
+        shell: bash
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const base = 'https://guode-eldercare-ai.chenfp80.workers.dev';
+          const get = (path) => fetch(base + path, {signal:AbortSignal.timeout(20000)});
+          (async () => {
+            const home = await get('/');
+            assert.equal(home.status, 200);
+            const html = await home.text();
+            assert.match(html, /国德康养/);
+            assert.doesNotMatch(html, /<body data-static-preview/);
+            const config = await (await get('/api/config')).json();
+            assert.equal(config.provider, 'cloudflare');
+            assert.equal(config.model, 'Qwen 3.8 27B');
+            const examples = [
+              ['intake','机构地址是什么？请告诉我福州市国德老年康养中心的地址和咨询电话。',/金塘路\s*2\s*号/],
+              ['family','起草一条参观预约的回复',/参观/],
+              ['care','整理交班：A区上午已完成生活照料，午餐记录还需补录。',/午餐/],
+              ['rehab','起草康复随访：预约评估已完成，下次沟通日期待确认。',/评估/]
+            ];
+            for (const [agent,question,pattern] of examples) {
+              const response = await fetch(base + '/api/chat',{
+                method:'POST',
+                headers:{'Content-Type':'application/json',Origin:base},
+                body:JSON.stringify({agent,question,history:[]}),
+                signal:AbortSignal.timeout(85000)
+              });
+              const reply = await response.json();
+              assert.equal(response.status, 200, agent+' '+JSON.stringify(reply));
+              assert.equal(reply.model, config.model, agent+' fell back to a template');
+              assert.match(reply.text, pattern);
+              if (agent==='intake') assert.ok(reply.refs.includes('center'));
+              console.log(agent+' verified with '+reply.model);
+            }
+          })().catch(error => { console.error(error); process.exitCode=1; });
+          JS
+
